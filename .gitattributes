@@ -1,0 +1,2 @@
+* text=auto eol=lf
+/sql/01_schema.sql -text whitespace=cr-at-eol

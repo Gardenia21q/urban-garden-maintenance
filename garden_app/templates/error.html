@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}{{ status }} · 城市园林绿化智慧养护系统{% endblock %}
+
+{% block content %}
+  <h1>{{ status }} {{ message }}</h1>
+  <p class="request-id">请求编号 {{ request_id }}</p>
+  <a class="action" href="{{ url_for('home') }}">返回首页</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}认养申请详情{% endblock %}
+{% block content %}
+  <h1>认养申请 {{ item.adoptionApplicationId }}</h1>
+  <dl>
+    <dt>审核状态</dt><dd>{{ {'PENDING': '待审', 'APPROVED': '已通过', 'REJECTED': '已驳回'}[item.reviewStatus] }}</dd>
+    <dt>申请人</dt><dd>{{ item.applicantName }}</dd>
+    <dt>联系方式</dt><dd>{{ item.contactInfo }}</dd>
+    <dt>认养期限</dt><dd>{{ item.requestedTermYears }} 年</dd>
+    <dt>申请认养金额</dt><dd>{{ item.requestedAmount }}</dd>
+  </dl>
+  <p><a href="{{ url_for('adoption_applications.list_applications') }}">查看我的认养申请</a></p>
+{% endblock %}

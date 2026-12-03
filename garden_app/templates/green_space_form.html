@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}新建绿地档案{% endblock %}
+{% block content %}
+  <h1>新建绿地档案</h1>
+  <form method="post" action="{{ url_for('green_spaces.create_space') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <p><label>名称 <input name="name" maxlength="120" required></label></p>
+    <p><label>城区 <input name="districtName" maxlength="64" value="{{ district }}" required></label></p>
+    <p><label>类型 <select name="spaceType"><option value="PARK">公园绿地</option><option value="PROTECTIVE">防护绿地</option><option value="ATTACHED">附属绿地</option><option value="PRODUCTION">生产绿地</option></select></label></p>
+    <p><label>面积（m²） <input name="areaM2" type="number" min="0.01" step="0.01" required></label></p>
+    <p><label>养护等级 <select name="maintenanceGrade"><option value="SPECIAL">特级</option><option value="FIRST">一级</option><option value="SECOND">二级</option></select></label></p>
+    <p><label>中心经度 <input name="centerLongitude" type="number" min="-180" max="180" step="0.000001" required></label></p>
+    <p><label>中心纬度 <input name="centerLatitude" type="number" min="-90" max="90" step="0.000001" required></label></p>
+    <p><label>建成年份 <input name="establishedYear" type="number" min="0" max="65535" required></label></p>
+    <p><label>养护单位 <select name="maintenanceUnitId" required><option value="">请选择</option>{% for unit in units %}<option value="{{ unit.maintenance_unit_id }}">{{ unit.unit_name }}</option>{% endfor %}</select></label></p>
+    <p><label>边界（可选 GeoJSON）<br><textarea name="boundary" rows="6" cols="42"></textarea></label></p>
+    <button type="submit">保存档案</button>
+  </form>
+{% endblock %}

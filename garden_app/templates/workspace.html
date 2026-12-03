@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ workspaces[active][0] if active else '业务工作台' }}{% endblock %}
+{% block content %}
+  <div class="workspace">
+    <header class="workspace-header">
+      <div>
+        {% if active %}<a class="workspace-back" href="{{ url_for('operations.index') }}">返回业务工作台</a>{% endif %}
+        <h1>{{ workspaces[active][0] if active else '业务工作台' }}</h1>
+        <p>{{ '、'.join(identity.roles) }}</p>
+      </div>
+      <a href="{{ url_for('home') }}">返回首页</a>
+    </header>
+    {% if active %}
+      <nav class="workspace-nav" aria-label="业务模块">
+        {% for key, item in workspaces.items() %}
+          <a href="{{ url_for('operations.index', workspace=key) }}"{% if key == active %} aria-current="page"{% endif %}>{{ item[0] }}</a>
+        {% endfor %}
+      </nav>
+      <p id="workspace-status" class="workspace-status" role="status"></p>
+      <div id="workspace-content" aria-busy="true"></div>
+      <noscript><p>请启用 JavaScript 后操作。</p></noscript>
+      <script id="workspace-config" type="application/json">{{ {'workspace': active, 'roles': identity.roles, 'accountId': identity.userAccountId, 'crewId': identity.maintenanceTeamId, 'csrf': csrf} | tojson }}</script>
+      <script type="module" src="{{ url_for('static', filename='workspace.js') }}"></script>
+    {% else %}
+      <nav class="workspace-grid" aria-label="业务模块">
+        {% if can_open_resources %}<a href="{{ url_for('green_spaces.list_spaces') }}"><strong>绿地档案</strong><span>查看绿地基本信息与养护归属</span></a>{% endif %}
+        {% for key, item in workspaces.items() %}
+          <a href="{{ url_for('operations.index', workspace=key) }}"><strong>{{ item[0] }}</strong><span>{{ item[1] }}</span></a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+    <footer class="workspace-footer"><a href="{{ url_for('operations.advanced') }}">高级操作</a></footer>
+  </div>
+{% endblock %}

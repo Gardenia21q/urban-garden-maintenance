@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}城市园林绿化智慧养护系统{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="{{ url_for('home') }}">城市园林绿化智慧养护系统</a>
+    </div>
+  </header>
+  <main class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

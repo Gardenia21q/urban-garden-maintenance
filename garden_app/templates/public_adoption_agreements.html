@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}认养协议公示{% endblock %}
+{% block content %}
+  <h1>认养协议公示</h1>
+  {% if items %}
+    <ul>
+      {% for item in items %}
+        <li>{{ item.displayName }} · {{ {'GREEN_SPACE': '绿地', 'ANCIENT_TREE': '古树名木', 'FACILITY': '设施'}[item.targetType] }}
+          {{ item.targetId }} · {{ item.effectiveStartDate }} 至 {{ item.effectiveEndDate }}
+          · {{ {'YEAR': '按年履约', 'QUARTER': '按季履约'}[item.fulfillmentCycle] }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>当前没有已公示的认养协议。</p>
+  {% endif %}
+  <p><a href="{{ url_for('public_catalog.adoption_projects') }}">返回认养项目</a></p>
+{% endblock %}

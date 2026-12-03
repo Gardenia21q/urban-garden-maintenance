@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}我的认养申请{% endblock %}
+{% block content %}
+  <h1>我的认养申请</h1>
+  {% if items %}
+    <ul>
+      {% for item in items %}
+      <li><a href="{{ url_for('adoption_applications.read_application', identifier=item.adoptionApplicationId) }}">
+          申请 {{ item.adoptionApplicationId }}</a>
+          · {{ {'PENDING': '待审', 'APPROVED': '已通过', 'REJECTED': '已驳回'}[item.reviewStatus] }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>当前没有认养申请。</p>
+  {% endif %}
+  <p><a href="{{ url_for('public_catalog.adoption_projects') }}">浏览认养项目</a></p>
+{% endblock %}

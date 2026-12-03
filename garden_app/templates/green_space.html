@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.name }} · 绿地档案{% endblock %}
+{% block content %}
+  <h1>{{ item.name }}</h1>
+  <dl>
+    <dt>档案编号</dt><dd>{{ item.greenSpaceId }}</dd>
+    <dt>行政区</dt><dd>{{ item.districtName }}</dd>
+    <dt>类型</dt><dd>{{ {'PARK': '公园绿地', 'PROTECTIVE': '防护绿地', 'ATTACHED': '附属绿地', 'PRODUCTION': '生产绿地'}[item.spaceType] }}</dd>
+    <dt>面积</dt><dd>{{ item.areaM2 }} m²</dd>
+    <dt>养护等级</dt><dd>{{ {'SPECIAL': '特级', 'FIRST': '一级', 'SECOND': '二级'}[item.maintenanceGrade] }}</dd>
+    <dt>养护单位</dt><dd>{{ item.maintenanceUnitName }}</dd>
+    <dt>中心点</dt><dd>{{ item.centerLongitude }}, {{ item.centerLatitude }}</dd>
+    <dt>建成年份</dt><dd>{{ item.establishedYear }}</dd>
+    <dt>边界</dt><dd>{% if item.boundary %}<pre>{{ item.boundary | tojson(indent=2) }}</pre>{% else %}未登记{% endif %}</dd>
+  </dl>
+  <p><a href="{{ url_for('green_spaces.list_spaces') }}">返回绿地档案</a></p>
+{% endblock %}

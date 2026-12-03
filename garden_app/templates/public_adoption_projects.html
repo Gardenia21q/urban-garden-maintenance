@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}认养项目{% endblock %}
+{% block content %}
+  <h1>认养项目</h1>
+  {% if items %}
+  <ul>
+    {% for item in items %}
+      <li>{{ item.displayName }} · {{ {'GREEN_SPACE': '绿地', 'ANCIENT_TREE': '古树名木', 'FACILITY': '设施'}[item.targetType] }} · {{ item.targetId }}
+        <a href="{{ url_for('adoption_applications.application_form', targetType=item.targetType, targetId=item.targetId) }}">申请认养</a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+    <p>当前没有已登记的认养对象。</p>
+  {% endif %}
+  <p><a href="{{ url_for('adoption_agreements.published_agreements') }}">查看认养协议公示</a></p>
+{% endblock %}

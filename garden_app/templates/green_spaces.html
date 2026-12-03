@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}绿地档案 · 城市园林绿化智慧养护系统{% endblock %}
+{% block content %}
+  <h1>绿地档案</h1>
+  {% if can_create %}
+    <p><a href="{{ url_for('green_spaces.new_space') }}">新建绿地档案</a> · <a href="{{ url_for('resource_ledger.ledger') }}">年度资源台账</a></p>
+  {% endif %}
+  {% if items %}
+    <ul>
+    {% for item in items %}
+      <li><a href="{{ url_for('green_spaces.get_space', identifier=item.greenSpaceId) }}">{{ item.name }}</a> · {{ item.districtName }} · {{ item.areaM2 }} m²</li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p>没有符合条件的绿地档案。</p>
+  {% endif %}
+  {% if previous %}<a href="{{ previous }}">上一页</a>{% endif %}
+  {% if following %}<a href="{{ following }}">下一页</a>{% endif %}
+{% endblock %}

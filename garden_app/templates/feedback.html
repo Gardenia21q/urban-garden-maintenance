@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}我的反馈{% endblock %}
+{% block content %}
+  {% set statuses = {'PENDING': '待处理', 'PROCESSING': '处理中', 'CLOSED': '已办结'} %}
+  {% if mode == 'new' %}
+    <h1>提交反馈</h1>
+    <form method="post" action="{{ url_for('feedback.submit_feedback') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <p><label>姓名 <input name="reporterName" maxlength="120" required></label></p>
+      <p><label>联系方式 <input name="contactInfo" maxlength="128" required></label></p>
+      <p><label>类型 <select name="feedbackType"><option value="FACILITY">设施</option><option value="PEST">病虫害</option><option value="SANITATION">卫生</option><option value="OTHER">其他</option></select></label></p>
+      <p><label>位置及情况 <textarea name="locationDescription" maxlength="500" required></textarea></label></p>
+      <button type="submit">提交</button>
+    </form>
+  {% elif mode == 'list' %}
+    <h1>我的反馈</h1>
+    <p><a href="{{ url_for('feedback.form') }}">提交反馈</a></p>
+    {% if items %}<ul>{% for row in items %}
+      <li><a href="{{ url_for('feedback.feedback_detail', identifier=row.publicFeedbackId) }}">反馈 {{ row.publicFeedbackId }}</a> · {{ statuses[row.handlingStatus] }}</li>
+    {% endfor %}</ul>{% else %}<p>暂无反馈。</p>{% endif %}
+  {% else %}
+    <h1>反馈 {{ item.publicFeedbackId }}</h1>
+    {% if request.args.get('duplicate') == '1' %}<p>本次反馈已提交，可能与近期未办结的反馈重复。</p>{% endif %}
+    <dl><dt>处理状态</dt><dd>{{ statuses[item.handlingStatus] }}</dd>
+      <dt>位置及情况</dt><dd>{{ item.locationDescription }}</dd>
+      {% if item.replyText %}<dt>回复</dt><dd>{{ item.replyText }}</dd>{% endif %}
+    </dl>
+    <p><a href="{{ url_for('feedback.list_feedback') }}">返回我的反馈</a></p>
+  {% endif %}
+{% endblock %}

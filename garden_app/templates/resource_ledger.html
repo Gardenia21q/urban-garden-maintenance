@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}年度资源台账{% endblock %}
+{% block content %}
+  <h1>{{ report.year }} 年度资源台账{% if view == 'draft' %}（草稿）{% endif %}</h1>
+  <p>{{ report.districtName }} · 统计截至 {{ report.asOfDate }}</p>
+  <p>绿地 {{ report.greenSpaceCount }} 块，共 {{ report.greenSpaceAreaM2 }} m²。</p>
+  <p>古树名木 {{ report.ancientTreeCount }} 株，其中独立古树 {{ report.unassignedAncientTreeCount }} 株。</p>
+  <table>
+    <thead><tr><th scope="col">养护等级</th><th scope="col">绿地（块）</th><th scope="col">面积（m²）</th></tr></thead>
+    <tbody>
+    {% for row in report.byMaintenanceGrade %}
+      <tr><td>{{ {'SPECIAL': '特级', 'FIRST': '一级', 'SECOND': '二级'}[row.maintenanceGrade] }}</td>
+          <td>{{ row.greenSpaceCount }}</td><td>{{ row.areaM2 }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if view == 'draft' %}
+  <form method="post" action="{{ url_for('resource_ledger.publish') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <input type="hidden" name="year" value="{{ report.year }}">
+    <button type="submit">发布正式台账</button>
+  </form>
+  <p><a href="{{ url_for('resource_ledger.ledger', year=report.year, view='published') }}">查看已发布台账</a></p>
+  {% else %}
+  <p>发布时间 {{ report.publishedAt }}</p>
+  <p><a href="{{ url_for('resource_ledger.ledger', year=current_year, view='draft') }}">查看本年度草稿</a></p>
+  {% endif %}
+  <p><a href="{{ url_for('green_spaces.list_spaces') }}">返回绿地档案</a></p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}公众注册 · 城市园林绿化智慧养护系统{% endblock %}
+
+{% block content %}
+  <h1>注册公众账号</h1>
+  <form method="post" action="{{ url_for('registration.register') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <p><label>账号 <input name="username" autocomplete="username" maxlength="64" required></label></p>
+    <p><label>密码 <input name="password" type="password" autocomplete="new-password" maxlength="1024" required></label></p>
+    <button type="submit">注册</button>
+  </form>
+  <p><a href="{{ url_for('auth.login_page') }}">返回登录</a></p>
+{% endblock %}

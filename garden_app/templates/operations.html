@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}业务操作{% endblock %}
+{% block content %}
+  <h1>业务操作</h1>
+  <form id="operation-form" data-csrf="{{ csrf }}">
+    <p><label>操作 <select id="operation">
+      {% for item in operations %}<option value="{{ loop.index0 }}">{{ item[0] }}</option>{% endfor %}
+    </select></label></p>
+    <p id="identifier-field" hidden><label>对象编号 <input id="identifier" inputmode="numeric" pattern="[1-9][0-9]{0,19}"></label></p>
+    <p id="payload-field" hidden><label>提交数据（JSON）<br><textarea id="payload" rows="11" cols="48"></textarea></label></p>
+    <p id="photo-field" hidden><label>现场照片 <input id="photo" type="file" accept="image/png,image/jpeg"></label></p>
+    <button type="submit">执行</button>
+  </form>
+  <p id="operation-status" role="status"></p>
+  <pre id="operation-result"></pre>
+  <script id="available-operations" type="application/json">{{ operations | tojson }}</script>
+  <script defer src="{{ url_for('static', filename='operations.js') }}"></script>
+{% endblock %}

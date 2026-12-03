@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>城市园林绿化智慧养护系统</h1>
+  <p><a href="{{ url_for('public_catalog.nearby_green_spaces') }}">附近绿地</a> ·
+    <a href="{{ url_for('public_catalog.adoption_projects') }}">认养项目</a> ·
+    <a href="{{ url_for('adoption_agreements.published_agreements') }}">协议公示</a></p>
+  {% if can_apply %}<p><a href="{{ url_for('adoption_applications.list_applications') }}">我的认养申请</a> ·
+    <a href="{{ url_for('fulfillment_reminders.list_reminders') }}">履约提醒</a> ·
+    <a href="{{ url_for('feedback.list_feedback') }}">我的反馈</a></p>{% endif %}
+  {% if can_read_green_spaces %}<a class="action" href="{{ url_for('green_spaces.list_spaces') }}">绿地档案</a>{% endif %}
+  {% if can_operate %}<a class="action" href="{{ url_for('operations.index') }}">业务操作工作台</a>{% endif %}
+  {% if logout_csrf %}
+    <form method="post" action="{{ url_for('auth.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ logout_csrf }}">
+      <button type="submit">退出登录</button>
+    </form>
+  {% else %}
+    <a class="action" href="{{ url_for('auth.login_page') }}">登录</a>
+  {% endif %}
+  <a class="action" href="{{ url_for('health') }}">查看服务状态</a>
+{% endblock %}
